@@ -62,6 +62,7 @@ var repos = []Repo{
 	{Code: codes.NB, Owner: "status-im", Name: "nimbus-eth2"},
 	{Code: codes.LS, Owner: "ChainSafe", Name: "lodestar"},
 	{Code: codes.GR, Owner: "grandinetech", Name: "grandine"},
+	{Code: codes.SV, Owner: "gattaca-com", Name: "silver"},
 }
 
 // rollingTags are moving, non-versioned release tags some repos publish (nightly

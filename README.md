@@ -46,7 +46,7 @@ registries in `fetcher/internal/codes`:
 - **EL:** `BU` Besu · `EG` Erigon · `EJ` EthereumJS · `EX` ethrex · `GE` Geth ·
   `NM` Nethermind · `RH` Reth
 - **CL:** `CN` Caplin · `GR` Grandine · `LH` Lighthouse · `LS` Lodestar ·
-  `NB` Nimbus · `PM` Prysm · `TK` Teku
+  `NB` Nimbus · `PM` Prysm · `SV` Silver · `TK` Teku
 
 Anything that doesn't match a valid pair is bucketed as `unknown` for both
 layers.

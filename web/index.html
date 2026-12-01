@@ -335,7 +335,7 @@
       scrollbar-color: var(--muted) var(--hair-soft);
     }
 
-    .xscroll > div {
+    .xscroll>div {
       height: 1px;
     }
 
@@ -972,6 +972,7 @@
         LS: "Lodestar",
         NB: "Nimbus",
         PM: "Prysm",
+        SV: "Silver",
         TK: "Teku",
       };
 
@@ -1000,6 +1001,7 @@
         { date: "2026-05-22", code: "PM", label: "Prysm V7.1.4" },
         { date: "2026-06-22", code: "LH", label: "Lighthouse V8.2.0" },
         { date: "2026-07-27", code: "LS", label: "Lodestar V1.45.0" },
+        { date: "2026-11-26", code: "SV", label: "Silver V0.1.0-alpha.22" },
       ];
 
       // Measured categorical palette — luminous on deep blue, none neon.
@@ -1085,8 +1087,7 @@
         }
         // Every client with at least one block ANYWHERE in the window, so an
         // occasional proposer keeps its band and its build chart on days it did
-        // not propose — including the latest one. The legend drops its 0% row
-        // (see renderLegend), so nothing ever shows up sitting at 0.
+        // not propose — including the latest one, where its legend row shows 0%.
         const known = Object.keys(totals).filter((c) => totals[c] > 0)
           .sort((a, b) => totals[b] - totals[a]);
         const color = {}; known.forEach((c, i) => { color[c] = PALETTE[i % PALETTE.length]; });
@@ -1619,11 +1620,7 @@
         for (const s of ordered) {
           const v = bucketVal(chart, last, s.code);
           const share = (v / total) * 100;
-          // Drop legend rows that are exactly 0% on the latest day: superseded or
-          // not-yet-adopted versions on a build chart, and clients that did not
-          // propose that day on a layer chart. Their historical band still
-          // renders in the chart; only the legend row is hidden.
-          if (v === 0) continue;
+          if (chart.kind === "build" && v === 0) continue;
           const isOff = hidden[chart.id].has(s.code);
           // Diversity alarm only makes sense for a client's share of a layer.
           const flagged = chart.kind === "layer" && !s.recessive && share > DIVERSITY_LIMIT;

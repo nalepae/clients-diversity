@@ -33,6 +33,7 @@ const (
 	NB Code = "NB" // Nimbus
 	PM Code = "PM" // Prysm V7.1.5+
 	PR Code = "PR" // Prysm V7.1.4
+	SV Code = "SV" // Silver
 	TK Code = "TK" // Teku
 )
 
@@ -57,6 +58,7 @@ var CL = map[Code]bool{
 	NB: true,
 	PM: true,
 	PR: true,
+	SV: true,
 	TK: true,
 }
 
